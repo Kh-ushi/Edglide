@@ -48,11 +48,11 @@ const ArchiveOfEvidence = () => {
         </p>
 
         {/* Case Stack */}
-        <div className="space-y-0">
+        <div className="flex flex-col md:flex-row md:overflow-x-auto md:snap-x md:snap-mandatory md:scroll-smooth">
           {cases.map((case_item, idx) => (
             <div 
               key={idx}
-              className="border border-white border-opacity-20 bg-[#0a0a0a] p-8 md:p-12"
+              className="border border-white border-opacity-20 bg-[#0a0a0a] p-8 md:p-12 md:min-w-full md:snap-start"
             >
               {/* Case Header */}
               <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 pb-6 border-b border-white border-opacity-10">
@@ -67,7 +67,7 @@ const ArchiveOfEvidence = () => {
               {/* Case Details - Report Format */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
-                  <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-2">STUDENT BASE</div>
+                  <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-2">SUBJECT BASE</div>
                   <div className="font-mono text-sm text-[#f5f5f5]">{case_item.base}</div>
                 </div>
                 <div>
