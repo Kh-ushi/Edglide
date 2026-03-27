@@ -57,49 +57,57 @@ const BrutalRealityEngine = () => {
   return (
     <section 
       ref={sectionRef}
-      className="w-full bg-[#0a0a0a] py-24 px-6 border-t border-white border-opacity-20"
+      className="w-full bg-[#0a0a0a] py-32 px-6 border-t border-white border-opacity-20 relative"
     >
+      {/* Background accent */}
+      <div className="absolute top-0 left-0 w-full h-px gradient-accent"></div>
+      
       <div className="max-w-7xl mx-auto">
-        <h2 className={`font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#f5f5f5] mb-16 text-left transition-all duration-700 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        <h2 className={`font-['Playfair_Display'] text-4xl md:text-6xl font-bold text-[#f5f5f5] mb-20 text-left slide-up ${
+          isVisible ? 'visible' : ''
         }`}>
           Brutal Reality Engine
         </h2>
 
-        {/* Asymmetric Bento Grid */}
+        {/* Enhanced Bento Grid with hover effects */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
           {realities.map((reality, idx) => (
             <div 
               key={idx}
               className={`
-                p-8 md:p-12 border border-white border-opacity-20
+                p-10 md:p-14 border border-white border-opacity-20 card-lift
                 ${idx === 0 ? 'md:col-span-2' : ''}
                 ${idx === 3 ? 'md:col-span-2 bg-[#1a1a1a]' : 'bg-[#0a0a0a]'}
-                transition-all duration-700
-                ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}
+                slide-up stagger-${idx + 1}
+                ${isVisible ? 'visible' : ''}
+                relative overflow-hidden group
               `}
-              style={{ transitionDelay: `${(idx + 1) * 150}ms` }}
             >
-              <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-4 tracking-widest">
-                DATA POINT {String(idx + 1).padStart(2, '0')}
+              {/* Hover gradient accent */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-5 transition-opacity duration-500 -translate-x-full group-hover:translate-x-full" style={{ transition: 'transform 1s ease' }}></div>
+              
+              <div className="relative z-10">
+                <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-6 tracking-widest">
+                  DATA POINT {String(idx + 1).padStart(2, '0')}
+                </div>
+                
+                <h3 className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-[#f5f5f5] mb-8 group-hover:text-white transition-colors">
+                  {reality.title}
+                </h3>
+                
+                <div className="mb-6 pb-6 border-b border-white border-opacity-10">
+                  <span className="font-mono text-sm text-[#f5f5f5] opacity-70">METRIC: </span>
+                  <span className="font-mono text-sm text-white font-bold">{reality.metric}</span>
+                </div>
+                
+                <p className="font-mono text-sm text-[#f5f5f5] opacity-80 mb-6 leading-relaxed">
+                  {reality.finding}
+                </p>
+                
+                <p className="font-mono text-xs text-[#f5f5f5] opacity-60 leading-relaxed italic">
+                  → {reality.implication}
+                </p>
               </div>
-              
-              <h3 className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-[#f5f5f5] mb-6">
-                {reality.title}
-              </h3>
-              
-              <div className="mb-4 pb-4 border-b border-white border-opacity-10">
-                <span className="font-mono text-sm text-[#f5f5f5] opacity-70">METRIC: </span>
-                <span className="font-mono text-sm text-white font-bold">{reality.metric}</span>
-              </div>
-              
-              <p className="font-mono text-sm text-[#f5f5f5] opacity-80 mb-4 leading-relaxed">
-                {reality.finding}
-              </p>
-              
-              <p className="font-mono text-xs text-[#f5f5f5] opacity-60 leading-relaxed italic">
-                → {reality.implication}
-              </p>
             </div>
           ))}
         </div>

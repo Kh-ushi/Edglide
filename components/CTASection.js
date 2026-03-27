@@ -13,7 +13,7 @@ const CTASection = ({ onCTAClick, position }) => {
           setIsVisible(true)
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.3 }
     )
 
     if (sectionRef.current) {
@@ -28,29 +28,50 @@ const CTASection = ({ onCTAClick, position }) => {
   }, [])
 
   const content = {
-    mid: {
-      title: "See How We Transform Applications",
-      subtitle: "Schedule a diagnostic consultation to discuss your profile."
+    reality: {
+      title: "See the Evidence Yourself",
+      subtitle: "Book a consultation to understand how we transform applications.",
+      accent: "DATA-DRIVEN APPROACH"
     },
-    end: {
-      title: "Ready to Build Your Competitive Edge?",
-      subtitle: "Book a consultation to begin your application transformation."
+    evidence: {
+      title: "Your Story Deserves This Level of Craft",
+      subtitle: "Let's discuss how we can elevate your application.",
+      accent: "PROVEN METHODOLOGY"
+    },
+    testimonials: {
+      title: "Join Our Success Stories",
+      subtitle: "Schedule a diagnostic consultation to begin your transformation.",
+      accent: "VERIFIED RESULTS"
+    },
+    final: {
+      title: "Ready to Transform Your Application?",
+      subtitle: "Book your consultation now. Limited slots available.",
+      accent: "ACT NOW"
     }
   }
 
   return (
     <section 
       ref={sectionRef}
-      className="w-full bg-[#0a0a0a] py-24 px-6 border-t border-white border-opacity-20"
+      className="w-full bg-[#0a0a0a] py-24 px-6 border-t border-white border-opacity-20 relative overflow-hidden"
     >
-      <div className={`max-w-4xl mx-auto text-center transition-all duration-700 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-0 w-full h-px gradient-accent"></div>
+      <div className="absolute top-10 right-10 w-20 h-20 border border-white opacity-5 animate-float"></div>
+      <div className="absolute bottom-10 left-10 w-16 h-16 border border-white opacity-5 animate-float-delayed"></div>
+      
+      <div className={`max-w-4xl mx-auto text-center scale-in ${
+        isVisible ? 'visible' : ''
       }`}>
-        <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-[#f5f5f5] mb-6">
+        <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-6 tracking-widest">
+          {content[position].accent}
+        </div>
+        
+        <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-bold text-[#f5f5f5] mb-6">
           {content[position].title}
         </h2>
         
-        <p className="font-mono text-sm md:text-base text-[#f5f5f5] opacity-70 mb-12 max-w-2xl mx-auto">
+        <p className="font-mono text-sm md:text-base text-[#f5f5f5] opacity-70 mb-12 max-w-2xl mx-auto leading-relaxed">
           {content[position].subtitle}
         </p>
 
@@ -60,6 +81,13 @@ const CTASection = ({ onCTAClick, position }) => {
         >
           Schedule Consultation
         </button>
+        
+        {/* Decorative line */}
+        <div className="mt-12 flex items-center justify-center gap-4">
+          <div className="w-12 h-px bg-white opacity-20"></div>
+          <div className="w-2 h-2 border border-white opacity-20"></div>
+          <div className="w-12 h-px bg-white opacity-20"></div>
+        </div>
       </div>
     </section>
   )
