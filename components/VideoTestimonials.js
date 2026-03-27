@@ -15,7 +15,7 @@ const VideoTestimonials = () => {
       name: "Priya Sharma",
       program: "Harvard Business School, Class of 2024",
       role: "Tech Product Manager",
-      videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4", // Placeholder - replace with actual video
+      videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
       quote: "EdGlide transformed my generic tech narrative into a compelling leadership story."
     },
     {
@@ -23,7 +23,7 @@ const VideoTestimonials = () => {
       name: "Rajesh Kumar",
       program: "Wharton MBA, Class of 2024",
       role: "Finance Professional",
-      videoUrl: "https://www.w3schools.com/html/movie.mp4", // Placeholder - replace with actual video
+      videoUrl: "https://www.w3schools.com/html/movie.mp4",
       quote: "The strategic guidance was invaluable. Every detail mattered."
     },
     {
@@ -31,7 +31,7 @@ const VideoTestimonials = () => {
       name: "Ananya Desai",
       program: "Stanford GSB, Class of 2024",
       role: "Social Impact Entrepreneur",
-      videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4", // Placeholder - replace with actual video
+      videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
       quote: "They saw potential in my story that I didn't know existed."
     }
   ]
@@ -41,7 +41,6 @@ const VideoTestimonials = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true)
-          // Start first video when section becomes visible
           if (!hasStarted && videoRefs.current[0]) {
             videoRefs.current[0].play().catch(e => console.log('Autoplay prevented:', e))
             setHasStarted(true)
@@ -66,7 +65,6 @@ const VideoTestimonials = () => {
     const nextIndex = (index + 1) % testimonials.length
     setCurrentVideo(nextIndex)
     
-    // Play next video
     if (videoRefs.current[nextIndex]) {
       videoRefs.current[nextIndex].play().catch(e => console.log('Playback error:', e))
     }
@@ -75,18 +73,18 @@ const VideoTestimonials = () => {
   return (
     <section 
       ref={sectionRef}
-      className="w-full bg-[#0a0a0a] py-32 px-6 border-t border-white border-opacity-20 relative overflow-hidden"
+      className="w-full bg-[#000000] py-32 px-6 border-t border-[#d946ef] border-opacity-20 relative overflow-hidden"
     >
       <div className="absolute top-0 left-0 w-full h-px gradient-accent"></div>
       
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-20">
-          <h2 className={`font-['Playfair_Display'] text-4xl md:text-6xl font-bold text-[#f5f5f5] mb-6 slide-up ${
+          <h2 className={`font-['Playfair_Display'] text-4xl md:text-6xl font-bold text-white mb-6 slide-up ${
             isVisible ? 'visible' : ''
           }`}>
-            Voices of Success
+            Voices of <span className="text-[#d946ef]">Success</span>
           </h2>
-          <p className={`font-mono text-sm text-[#f5f5f5] opacity-60 max-w-2xl mx-auto slide-up stagger-2 ${
+          <p className={`font-mono text-sm text-white opacity-60 max-w-2xl mx-auto slide-up stagger-2 ${
             isVisible ? 'visible' : ''
           }`}>
             Hear from candidates who transformed their applications with EdGlide.
@@ -94,12 +92,12 @@ const VideoTestimonials = () => {
         </div>
 
         {/* Video Grid - Premium Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-white border-opacity-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-[#d946ef] border-opacity-20">
           {testimonials.map((testimonial, idx) => (
             <div 
               key={testimonial.id}
               className={`
-                relative group overflow-hidden bg-[#1a1a1a] border-r border-white border-opacity-20 last:border-r-0
+                relative group overflow-hidden bg-[#0a0a0a] border-r border-[#d946ef] border-opacity-20 last:border-r-0
                 scale-in stagger-${idx + 3}
                 ${isVisible ? 'visible' : ''}
                 ${currentVideo === idx ? 'md:col-span-3 row-span-2' : 'md:col-span-1'}
@@ -117,16 +115,16 @@ const VideoTestimonials = () => {
                   playsInline
                   loop={false}
                   onEnded={() => handleVideoEnd(idx)}
-                  poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%231a1a1a' width='400' height='300'/%3E%3C/svg%3E"
+                  poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%230a0a0a' width='400' height='300'/%3E%3C/svg%3E"
                 >
                   <source src={testimonial.videoUrl} type="video/mp4" />
                 </video>
                 
-                {/* Play indicator for active video */}
+                {/* Play indicator - magenta */}
                 {currentVideo === idx && (
-                  <div className="absolute bottom-4 left-4 flex items-center gap-2 bg-black bg-opacity-50 px-3 py-2">
-                    <div className="w-2 h-2 bg-white animate-pulse"></div>
-                    <span className="font-mono text-xs text-white">PLAYING</span>
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 bg-black bg-opacity-70 px-3 py-2 border border-[#d946ef]">
+                    <div className="w-2 h-2 bg-[#d946ef] animate-pulse"></div>
+                    <span className="font-mono text-xs text-[#d946ef]">PLAYING</span>
                   </div>
                 )}
                 
@@ -134,7 +132,7 @@ const VideoTestimonials = () => {
                 <div className={`absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 ${
                   currentVideo !== idx ? 'opacity-100' : ''
                 }`}>
-                  <p className="font-mono text-xs text-white opacity-70 mb-2">{testimonial.role}</p>
+                  <p className="font-mono text-xs text-[#d946ef] opacity-70 mb-2">{testimonial.role}</p>
                   <h3 className="font-['Playfair_Display'] text-xl text-white font-bold mb-2">
                     {testimonial.name}
                   </h3>
@@ -144,13 +142,13 @@ const VideoTestimonials = () => {
 
               {/* Quote - Shows when video is featured */}
               {currentVideo === idx && (
-                <div className="p-8 md:p-12 bg-[#0a0a0a] border-t border-white border-opacity-20">
-                  <p className="font-mono text-base md:text-lg text-[#f5f5f5] italic leading-relaxed">
+                <div className="p-8 md:p-12 bg-[#000000] border-t border-[#d946ef] border-opacity-20">
+                  <p className="font-mono text-base md:text-lg text-white italic leading-relaxed">
                     "{testimonial.quote}"
                   </p>
                   <div className="mt-6 flex items-center gap-4">
-                    <div className="flex-1 h-px bg-white opacity-20"></div>
-                    <div className="font-mono text-xs text-[#f5f5f5] opacity-50">
+                    <div className="flex-1 h-px bg-[#d946ef] opacity-30"></div>
+                    <div className="font-mono text-xs text-white opacity-50">
                       {testimonial.name} • {testimonial.program}
                     </div>
                   </div>
@@ -160,7 +158,7 @@ const VideoTestimonials = () => {
           ))}
         </div>
 
-        {/* Video Navigation Dots */}
+        {/* Video Navigation Dots - magenta */}
         <div className="flex justify-center items-center gap-3 mt-12">
           {testimonials.map((_, idx) => (
             <button
@@ -173,8 +171,8 @@ const VideoTestimonials = () => {
               }}
               className={`transition-all duration-300 ${
                 currentVideo === idx 
-                  ? 'w-12 h-1 bg-white' 
-                  : 'w-8 h-1 bg-white opacity-30 hover:opacity-60'
+                  ? 'w-12 h-1 bg-[#d946ef]' 
+                  : 'w-8 h-1 bg-[#d946ef] opacity-30 hover:opacity-60'
               }`}
               aria-label={`Play video ${idx + 1}`}
             >

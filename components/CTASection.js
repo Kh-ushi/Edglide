@@ -53,25 +53,25 @@ const CTASection = ({ onCTAClick, position }) => {
   return (
     <section 
       ref={sectionRef}
-      className="w-full bg-[#0a0a0a] py-24 px-6 border-t border-white border-opacity-20 relative overflow-hidden"
+      className="w-full bg-[#000000] py-24 px-6 border-t border-[#d946ef] border-opacity-20 relative overflow-hidden"
     >
-      {/* Decorative elements */}
+      {/* Decorative elements - magenta */}
       <div className="absolute top-0 left-0 w-full h-px gradient-accent"></div>
-      <div className="absolute top-10 right-10 w-20 h-20 border border-white opacity-5 animate-float"></div>
-      <div className="absolute bottom-10 left-10 w-16 h-16 border border-white opacity-5 animate-float-delayed"></div>
+      <div className="absolute top-10 right-10 w-20 h-20 border border-[#d946ef] opacity-10 animate-float"></div>
+      <div className="absolute bottom-10 left-10 w-16 h-16 border border-[#d946ef] opacity-10 animate-float-delayed"></div>
       
       <div className={`max-w-4xl mx-auto text-center scale-in ${
         isVisible ? 'visible' : ''
       }`}>
-        <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-6 tracking-widest">
+        <div className="font-mono text-xs text-[#d946ef] opacity-70 mb-6 tracking-widest">
           {content[position].accent}
         </div>
         
-        <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-bold text-[#f5f5f5] mb-6">
+        <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-bold text-white mb-6">
           {content[position].title}
         </h2>
         
-        <p className="font-mono text-sm md:text-base text-[#f5f5f5] opacity-70 mb-12 max-w-2xl mx-auto leading-relaxed">
+        <p className="font-mono text-sm md:text-base text-white opacity-70 mb-12 max-w-2xl mx-auto leading-relaxed">
           {content[position].subtitle}
         </p>
 
@@ -82,11 +82,11 @@ const CTASection = ({ onCTAClick, position }) => {
           Schedule Consultation
         </button>
         
-        {/* Decorative line */}
+        {/* Decorative line - magenta */}
         <div className="mt-12 flex items-center justify-center gap-4">
-          <div className="w-12 h-px bg-white opacity-20"></div>
-          <div className="w-2 h-2 border border-white opacity-20"></div>
-          <div className="w-12 h-px bg-white opacity-20"></div>
+          <div className="w-12 h-px bg-[#d946ef] opacity-30"></div>
+          <div className="w-2 h-2 border border-[#d946ef] opacity-30"></div>
+          <div className="w-12 h-px bg-[#d946ef] opacity-30"></div>
         </div>
       </div>
     </section>

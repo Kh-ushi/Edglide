@@ -26,6 +26,13 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
     --radius: 0rem;
+    
+    /* EdGlide Brand Colors */
+    --magenta: #d946ef;
+    --magenta-dark: #c026d3;
+    --magenta-light: #e879f9;
+    --dark-bg: #000000;
+    --dark-card: #0a0a0a;
   }
 }
 
@@ -36,7 +43,7 @@
   }
   
   body {
-    @apply bg-[#0a0a0a] text-[#f5f5f5];
+    @apply bg-[#000000] text-[#ffffff];
     font-family: 'Space Mono', monospace;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -50,9 +57,9 @@
 }
 
 @layer utilities {
-  /* Premium CTA Button */
+  /* Premium Magenta CTA Button */
   .btn-brutal {
-    @apply bg-white text-[#0a0a0a] px-10 py-5 border-2 border-white font-mono text-sm tracking-wider relative overflow-hidden;
+    @apply bg-[#d946ef] text-white px-10 py-5 border-2 border-[#d946ef] font-mono text-sm tracking-wider relative overflow-hidden;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
@@ -72,14 +79,14 @@
   }
   
   .btn-brutal:hover {
-    @apply bg-[#0a0a0a] text-white;
-    box-shadow: 6px 6px 0px 0px rgba(255,255,255,1);
+    @apply bg-transparent text-[#d946ef];
+    box-shadow: 6px 6px 0px 0px rgba(217, 70, 239, 1);
     transform: translate(-6px, -6px);
   }
   
   .btn-brutal:active {
     transform: translate(-2px, -2px);
-    box-shadow: 2px 2px 0px 0px rgba(255,255,255,1);
+    box-shadow: 2px 2px 0px 0px rgba(217, 70, 239, 1);
   }
   
   /* Card Hover Effects */
@@ -89,7 +96,8 @@
   
   .card-lift:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(217, 70, 239, 0.2);
+    border-color: rgba(217, 70, 239, 0.5);
   }
   
   /* Floating Animation */
@@ -159,9 +167,22 @@
   .stagger-5 { transition-delay: 400ms; }
   .stagger-6 { transition-delay: 500ms; }
   
-  /* Gradient Accents */
+  /* Gradient Accents - Magenta */
   .gradient-accent {
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(217, 70, 239, 0.1) 50%, transparent 100%);
+  }
+  
+  /* Magenta Glow */
+  .magenta-glow {
+    box-shadow: 0 0 20px rgba(217, 70, 239, 0.3);
+  }
+  
+  /* Text Gradient */
+  .text-gradient-magenta {
+    background: linear-gradient(135deg, #d946ef 0%, #e879f9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }
 
@@ -184,4 +205,22 @@ html {
 /* Video container */
 video {
   object-fit: cover;
+}
+
+/* Custom scrollbar - magenta theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d946ef;
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e879f9;
 }

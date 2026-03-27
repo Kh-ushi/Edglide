@@ -57,16 +57,16 @@ const BrutalRealityEngine = () => {
   return (
     <section 
       ref={sectionRef}
-      className="w-full bg-[#0a0a0a] py-32 px-6 border-t border-white border-opacity-20 relative"
+      className="w-full bg-[#000000] py-32 px-6 border-t border-[#d946ef] border-opacity-20 relative"
     >
-      {/* Background accent */}
+      {/* Background accent - magenta */}
       <div className="absolute top-0 left-0 w-full h-px gradient-accent"></div>
       
       <div className="max-w-7xl mx-auto">
-        <h2 className={`font-['Playfair_Display'] text-4xl md:text-6xl font-bold text-[#f5f5f5] mb-20 text-left slide-up ${
+        <h2 className={`font-['Playfair_Display'] text-4xl md:text-6xl font-bold text-white mb-20 text-left slide-up ${
           isVisible ? 'visible' : ''
         }`}>
-          Brutal Reality Engine
+          <span className="text-[#d946ef]">Brutal</span> Reality Engine
         </h2>
 
         {/* Enhanced Bento Grid with hover effects */}
@@ -75,36 +75,36 @@ const BrutalRealityEngine = () => {
             <div 
               key={idx}
               className={`
-                p-10 md:p-14 border border-white border-opacity-20 card-lift
+                p-10 md:p-14 border border-white border-opacity-10 card-lift
                 ${idx === 0 ? 'md:col-span-2' : ''}
-                ${idx === 3 ? 'md:col-span-2 bg-[#1a1a1a]' : 'bg-[#0a0a0a]'}
+                ${idx === 3 ? 'md:col-span-2 bg-[#0a0a0a]' : 'bg-[#000000]'}
                 slide-up stagger-${idx + 1}
                 ${isVisible ? 'visible' : ''}
                 relative overflow-hidden group
               `}
             >
-              {/* Hover gradient accent */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-5 transition-opacity duration-500 -translate-x-full group-hover:translate-x-full" style={{ transition: 'transform 1s ease' }}></div>
+              {/* Hover gradient accent - magenta */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#d946ef] to-transparent opacity-0 group-hover:opacity-10 transition-opacity duration-500 -translate-x-full group-hover:translate-x-full" style={{ transition: 'transform 1s ease' }}></div>
               
               <div className="relative z-10">
-                <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-6 tracking-widest">
+                <div className="font-mono text-xs text-[#d946ef] opacity-70 mb-6 tracking-widest">
                   DATA POINT {String(idx + 1).padStart(2, '0')}
                 </div>
                 
-                <h3 className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-[#f5f5f5] mb-8 group-hover:text-white transition-colors">
+                <h3 className="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-white mb-8">
                   {reality.title}
                 </h3>
                 
-                <div className="mb-6 pb-6 border-b border-white border-opacity-10">
-                  <span className="font-mono text-sm text-[#f5f5f5] opacity-70">METRIC: </span>
-                  <span className="font-mono text-sm text-white font-bold">{reality.metric}</span>
+                <div className="mb-6 pb-6 border-b border-[#d946ef] border-opacity-20">
+                  <span className="font-mono text-sm text-white opacity-70">METRIC: </span>
+                  <span className="font-mono text-sm text-[#d946ef] font-bold">{reality.metric}</span>
                 </div>
                 
-                <p className="font-mono text-sm text-[#f5f5f5] opacity-80 mb-6 leading-relaxed">
+                <p className="font-mono text-sm text-white opacity-80 mb-6 leading-relaxed">
                   {reality.finding}
                 </p>
                 
-                <p className="font-mono text-xs text-[#f5f5f5] opacity-60 leading-relaxed italic">
+                <p className="font-mono text-xs text-white opacity-60 leading-relaxed italic">
                   → {reality.implication}
                 </p>
               </div>

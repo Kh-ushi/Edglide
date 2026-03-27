@@ -65,18 +65,18 @@ const ArchiveOfEvidence = () => {
   return (
     <section 
       ref={sectionRef}
-      className="w-full bg-[#1a1a1a] py-32 px-6 border-t border-white border-opacity-20 relative"
+      className="w-full bg-[#0a0a0a] py-32 px-6 border-t border-[#d946ef] border-opacity-20 relative"
     >
       <div className="absolute top-0 left-0 w-full h-px gradient-accent"></div>
       
       <div className="max-w-7xl mx-auto">
-        <h2 className={`font-['Playfair_Display'] text-4xl md:text-6xl font-bold text-[#f5f5f5] mb-6 text-left slide-up ${
+        <h2 className={`font-['Playfair_Display'] text-4xl md:text-6xl font-bold text-white mb-6 text-left slide-up ${
           isVisible ? 'visible' : ''
         }`}>
-          Archive of Evidence
+          Archive of <span className="text-[#d946ef]">Evidence</span>
         </h2>
         
-        <p className={`font-mono text-sm text-[#f5f5f5] opacity-60 mb-20 text-left slide-up stagger-2 ${
+        <p className={`font-mono text-sm text-white opacity-60 mb-20 text-left slide-up stagger-2 ${
           isVisible ? 'visible' : ''
         }`}>
           Anonymized case reports from the 2023-2024 admissions cycle.
@@ -87,16 +87,16 @@ const ArchiveOfEvidence = () => {
           {cases.map((case_item, idx) => (
             <div 
               key={idx}
-              className={`border border-white border-opacity-20 bg-[#0a0a0a] p-10 md:p-14 card-lift group slide-up stagger-${idx + 3} ${
+              className={`border border-white border-opacity-10 bg-[#000000] p-10 md:p-14 card-lift group slide-up stagger-${idx + 3} ${
                 isVisible ? 'visible' : ''
               }`}
             >
               {/* Case Header */}
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-10 pb-8 border-b border-white border-opacity-10">
-                <div className="font-mono text-xs text-white font-bold tracking-widest mb-2 md:mb-0 group-hover:text-opacity-100 transition-colors">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-10 pb-8 border-b border-[#d946ef] border-opacity-20">
+                <div className="font-mono text-xs text-[#d946ef] font-bold tracking-widest mb-2 md:mb-0">
                   {case_item.id}
                 </div>
-                <div className="font-mono text-xs text-[#f5f5f5] opacity-50 group-hover:opacity-70 transition-opacity">
+                <div className="font-mono text-xs text-white opacity-50 group-hover:opacity-70 transition-opacity">
                   CLASSIFICATION: STRUCTURAL REHABILITATION
                 </div>
               </div>
@@ -104,27 +104,27 @@ const ArchiveOfEvidence = () => {
               {/* Case Details */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                 <div>
-                  <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-3">STUDENT BASE</div>
-                  <div className="font-mono text-sm text-[#f5f5f5]">{case_item.base}</div>
+                  <div className="font-mono text-xs text-[#d946ef] opacity-70 mb-3">STUDENT BASE</div>
+                  <div className="font-mono text-sm text-white">{case_item.base}</div>
                 </div>
                 <div>
-                  <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-3">METRICS</div>
-                  <div className="font-mono text-sm text-[#f5f5f5]">{case_item.metric}</div>
+                  <div className="font-mono text-xs text-[#d946ef] opacity-70 mb-3">METRICS</div>
+                  <div className="font-mono text-sm text-white">{case_item.metric}</div>
                 </div>
               </div>
 
               <div className="mb-8">
-                <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-3">STRUCTURAL FLAW</div>
-                <div className="font-mono text-sm text-[#f5f5f5] leading-relaxed">{case_item.flaw}</div>
+                <div className="font-mono text-xs text-[#d946ef] opacity-70 mb-3">STRUCTURAL FLAW</div>
+                <div className="font-mono text-sm text-white leading-relaxed">{case_item.flaw}</div>
               </div>
 
-              <div className="mb-8 p-8 bg-[#1a1a1a] border-l-2 border-white group-hover:border-opacity-100 transition-all">
-                <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-3">EDGLIDE INTERVENTION</div>
-                <div className="font-mono text-sm text-[#f5f5f5] leading-relaxed">{case_item.intervention}</div>
+              <div className="mb-8 p-8 bg-[#0a0a0a] border-l-2 border-[#d946ef] group-hover:border-opacity-100 transition-all">
+                <div className="font-mono text-xs text-[#d946ef] opacity-70 mb-3">EDGLIDE INTERVENTION</div>
+                <div className="font-mono text-sm text-white leading-relaxed">{case_item.intervention}</div>
               </div>
 
               <div>
-                <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-3">OUTCOME</div>
+                <div className="font-mono text-xs text-[#d946ef] opacity-70 mb-3">OUTCOME</div>
                 <div className="font-mono text-sm text-white font-bold">{case_item.outcome}</div>
               </div>
             </div>

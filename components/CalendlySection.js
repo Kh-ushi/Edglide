@@ -45,23 +45,23 @@ const CalendlySection = () => {
     <section 
       id="book-consultation"
       ref={sectionRef}
-      className="w-full bg-[#1a1a1a] py-24 px-6 border-t border-white border-opacity-20"
+      className="w-full bg-[#0a0a0a] py-24 px-6 border-t border-[#d946ef] border-opacity-20"
     >
       <div className="max-w-5xl mx-auto">
         <div className={`mb-12 text-center transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}>
-          <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#f5f5f5] mb-6">
-            Book Your Consultation
+          <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-white mb-6">
+            Book Your <span className="text-[#d946ef]">Consultation</span>
           </h2>
-          <p className="font-mono text-sm text-[#f5f5f5] opacity-60 max-w-2xl mx-auto">
+          <p className="font-mono text-sm text-white opacity-60 max-w-2xl mx-auto">
             Schedule a diagnostic consultation to discuss your profile and application strategy.
           </p>
         </div>
 
         {/* Calendly Embed */}
         <div 
-          className={`transition-all duration-700 delay-300 ${
+          className={`transition-all duration-700 delay-300 border-2 border-[#d946ef] border-opacity-20 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
@@ -72,7 +72,10 @@ const CalendlySection = () => {
           >
             {!calendlyLoaded && (
               <div className="flex items-center justify-center h-full">
-                <p className="font-mono text-sm text-[#0a0a0a]">Loading calendar...</p>
+                <div className="text-center">
+                  <div className="w-8 h-8 border-2 border-[#d946ef] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                  <p className="font-mono text-sm text-[#0a0a0a]">Loading calendar...</p>
+                </div>
               </div>
             )}
           </div>
