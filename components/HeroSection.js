@@ -20,7 +20,9 @@ const HeroSection = ({ onCTAClick }) => {
       </div>
 
       {/* Content */}
-      <div className={`relative z-10 max-w-5xl mx-auto text-center ${mounted ? 'text-reveal' : 'opacity-0'}`}>
+      <div className={`relative z-10 max-w-5xl mx-auto text-center transition-all duration-1000 ${
+        mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+      }`}>
         <h1 className="font-['Playfair_Display'] text-5xl md:text-7xl lg:text-8xl font-bold text-[#f5f5f5] leading-tight mb-8">
           Your 750 GMAT Will Not Save You.
         </h1>
@@ -31,12 +33,14 @@ const HeroSection = ({ onCTAClick }) => {
       </div>
 
       {/* CTA Button - Fixed near bottom */}
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20">
+      <div className={`absolute bottom-20 left-1/2 -translate-x-1/2 z-20 transition-all duration-1000 delay-300 ${
+        mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+      }`}>
         <button 
           onClick={onCTAClick}
-          className="btn-brutal uppercase"
+          className="btn-brutal uppercase group relative overflow-hidden"
         >
-          Begin Assessment
+          <span className="relative z-10">Schedule Consultation</span>
         </button>
       </div>
 

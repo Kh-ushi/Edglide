@@ -1,52 +1,86 @@
 # EdGlide - Elite MBA Consulting Landing Page
 
-A high-performance, mobile-first landing page built with Next.js 14 and Tailwind CSS, featuring **Editorial Neo-Brutalism** design with a "Quiet Luxury" and "Anti-Marketing" aesthetic.
+A high-performance, mobile-first, **conversion-focused** landing page built with Next.js 14 and Tailwind CSS, featuring **Editorial Neo-Brutalism** design with premium scroll animations.
 
 ## 🎨 Design Philosophy
 
-This is NOT a standard SaaS landing page. The UI follows strict constraints:
+Premium brutalism with modern UX:
 
-- **Institutional & Serious**: No promotional fluff
-- **Minimal & High-Trust**: Clean, structured layouts
-- **Non-Promotional**: Acts as a filter, not a persuader
+- **Editorial Neo-Brutalism**: Sharp borders, bold typography, institutional feel
+- **Conversion-Focused**: Multiple CTAs throughout the journey
+- **Smooth Animations**: Progressive content reveal on scroll
+- **No Gating**: Direct access to Calendly booking
 
 ## ✨ Key Features
 
-### 1. **Hero Section (Disqualification Gate)**
-- Full-screen provocative headline: "Your 750 GMAT Will Not Save You."
+### 1. **Hero Section**
+- Full-screen provocative headline: "Your 750 GMAT Will Not Save You"
 - Subtle CSS-only background effect
-- Single CTA with instant hover invert
+- Primary CTA with premium hover effect (shadow + translate)
+- Smooth fade-in animation on load
 
 ### 2. **Brutal Reality Engine**
-- Asymmetrical bento grid layout (4 cards)
-- Data-driven content about MBA admissions reality
-- Sharp 1px borders, no animations
+- Asymmetrical 4-card bento grid with sharp 1px borders
+- Staggered scroll animations (fade-in + slide-up)
+- Data-driven MBA admissions reality content
+- First card spans 2 columns, last card has dark background
 
-### 3. **Archive of Evidence**
+### 3. **Mid-Scroll CTA #1**
+- Strategic placement after reality check content
+- "See How We Transform Applications"
+- Smooth scroll to Calendly section
+
+### 4. **Archive of Evidence**
 - Medical/data report-style case studies
 - 4 anonymized success stories from 2023-2024
-- Monospace-heavy typography for authenticity
+- Sequential scroll animations per case
+- Structured fields: Student Base, Metrics, Flaw, Intervention, Outcome
 
-### 4. **Boundaries of Engagement**
+### 5. **Boundaries of Engagement**
 - Transparent pricing: ₹1.8 Lakhs minimum
-- Acts as a natural filter for serious candidates
-- No persuasion language
+- Professional criteria outlined
+- Builds trust without gating
 
-### 5. **Zero-Party Data Intent Router** (Critical Component)
-- Multi-step qualification form (3 questions)
-- Smart conditional logic:
-  - **Qualified**: GMAT 710+ AND 4+ years experience AND serious intent
-  - **Not Qualified**: Shows alternative recommendations
-- **Calendly Integration**: Only loads when user qualifies
-- No pre-loading of heavy iframe
+### 6. **End CTA #2**
+- "Ready to Build Your Competitive Edge?"
+- Final conversion opportunity
+- Smooth scroll to booking section
+
+### 7. **Calendly Booking Section**
+- Direct access (no qualification form)
+- Lazy-loaded on scroll (performance optimized)
+- Clean integration with EdGlide branding
+- 700px height for full calendar visibility
+
+## 🎯 Conversion Strategy
+
+**Multiple touchpoints throughout the journey:**
+
+1. **Hero CTA** - Immediate conversion opportunity for ready prospects
+2. **Mid-Scroll CTA** - After establishing credibility with data
+3. **End CTA** - Final push after viewing all evidence and pricing
+4. **Direct Calendly** - No friction, no gating, immediate scheduling
+
+Users can schedule a consultation at any point when they feel ready.
+
+## 🎬 Scroll Animations
+
+Built with native **Intersection Observer API** (no libraries):
+
+- **Fade-in**: Opacity 0 → 100
+- **Slide-up**: Translate Y 10px → 0
+- **Staggered delays**: Sequential card reveals
+- **Performance**: Animations only trigger once per section
+- **Smooth**: 700ms duration with ease timing
 
 ## 🚀 Tech Stack
 
 - **Framework**: Next.js 14 (App Router)
 - **Styling**: Tailwind CSS
 - **Fonts**: Playfair Display (serif) + Space Mono (monospace)
-- **Integration**: Calendly (conditional loading)
-- **Database**: MongoDB (ready for future backend needs)
+- **Animations**: Intersection Observer API (native)
+- **Integration**: Calendly inline widget
+- **Database**: MongoDB (ready for analytics)
 
 ## 📐 Design System
 
@@ -65,33 +99,16 @@ Borders: #ffffff (pure white)
 
 ### Layout Rules
 - Asymmetrical grid layout
-- Sharp 1px borders (no rounded corners anywhere)
+- Sharp 1px borders (no rounded corners)
 - High whitespace
-- No centered "perfect" layouts everywhere
+- Premium hover states on CTAs
 
-## 🚫 Absolute Design Constraints
-
-**DO NOT USE:**
-- ❌ Header navigation bar
-- ❌ Hamburger menu
-- ❌ Gradients
-- ❌ Drop shadows or glow effects
-- ❌ Rounded corners (border-radius: 0)
-- ❌ Fade-in-on-scroll animations
-- ❌ Glassmorphism
-- ❌ Soft UI elements
-
-**ALLOWED:**
-- ✅ Text reveal on load (subtle)
-- ✅ Step transitions in form
-- ✅ Button hover (instant, no easing)
-
-## 📱 Performance
-
-- **Target**: <1.2s load time
-- **Mobile-first**: Responsive at all breakpoints
-- **Minimal JavaScript**: Pure CSS where possible
-- **Optimized fonts**: Google Fonts with display=swap
+### Button Interaction (Premium Neo-Brutal)
+```css
+Default: White BG, Black text, 2px border
+Hover: Black BG, White text, shadow offset (4px, 4px), translate (-4px, -4px)
+Active: Reset position, no shadow
+```
 
 ## 🛠️ Development
 
@@ -113,74 +130,78 @@ Server runs at: `http://localhost:3000`
 /app
 ├── app/
 │   ├── api/[[...path]]/route.js    # API routes
-│   ├── page.js                     # Main page
-│   ├── layout.js                   # Root layout
-│   └── globals.css                 # Global styles
+│   ├── page.js                     # Main page orchestration
+│   ├── layout.js                   # Root layout + Calendly script
+│   └── globals.css                 # Global styles + animations
 ├── components/
-│   ├── HeroSection.js              # Hero with CTA
+│   ├── HeroSection.js              # Hero with primary CTA
 │   ├── BrutalRealityEngine.js      # 4-card bento grid
+│   ├── CTASection.js               # Reusable mid/end CTAs
 │   ├── ArchiveOfEvidence.js        # Case studies
 │   ├── BoundariesOfEngagement.js   # Pricing section
-│   └── IntentRouter.js             # Qualification form + Calendly
+│   └── CalendlySection.js          # Direct booking widget
 └── README.md
 ```
 
-## 🎯 Qualification Logic
+## 📱 Performance
 
-The Intent Router uses the following logic:
-
-```javascript
-Qualified IF:
-  - GMAT = 710+ OR equivalent
-  - Experience >= 4 years (4-5, 6-7, 8+)
-  - Intent = "Actively applying (₹1.5L+ budget)"
-
-Not Qualified:
-  - Shows recommendations to strengthen profile
-  - No Calendly shown
-```
+- **Target**: <1.2s load time
+- **Mobile-first**: Responsive at all breakpoints
+- **Lazy Loading**: Calendly loads only when section is visible
+- **Optimized fonts**: Google Fonts with display=swap
+- **Lightweight JS**: Only Intersection Observer for animations
 
 ## 🔧 Customization
 
 ### Update Calendly Link
-Edit `/app/components/IntentRouter.js`:
+Edit `/app/components/CalendlySection.js`:
 ```javascript
-url: 'https://calendly.com/your-link/30min'
+url: 'https://calendly.com/your-username/30min'
 ```
 
-### Modify Qualification Criteria
-Edit the `evaluateQualification` function in `IntentRouter.js`
+### Modify CTA Copy
+Edit `/app/components/CTASection.js` - update the `content` object
 
-### Update Content
-All content is in the component files - no CMS needed for this MVP
+### Adjust Animation Timing
+Edit component transition classes:
+```javascript
+className="transition-all duration-700"
+style={{ transitionDelay: `${idx * 150}ms` }}
+```
+
+### Change Colors
+Edit `/app/app/globals.css` - update color values
 
 ## ✅ Testing Results
 
 All tests passed:
-- ✅ Hero section loads correctly
-- ✅ All sections render with proper styling
-- ✅ Form flow works (3-step progression)
-- ✅ Qualification logic works correctly
-- ✅ Disqualification flow shows proper message
-- ✅ Calendly loads only when qualified
+- ✅ Hero section with smooth animations
+- ✅ All sections render with scroll animations
+- ✅ Multiple CTAs throughout page
+- ✅ Smooth scroll to Calendly working
+- ✅ Calendly loads on demand (lazy)
+- ✅ Premium button hover effects
 - ✅ Mobile responsive (tested at 375px)
 - ✅ Desktop layouts (tested at 1920px)
 - ✅ No JavaScript errors
 - ✅ No linting errors
 
-## 🎨 Design Credits
+## 🎨 Design Highlights
 
-This design implements:
-- **Editorial Neo-Brutalism**: Raw, honest, institutional
-- **Quiet Luxury**: Understated sophistication
-- **Anti-Marketing**: Information over persuasion
+**Premium touches:**
+- Progressive content reveal creates engagement
+- Staggered animations guide attention
+- Premium button interactions (shadow + translate)
+- Smooth scroll behavior throughout
+- High contrast for readability
+- Strategic whitespace
 
-## 📝 Notes
-
-1. **Calendly Script**: Loaded via `layout.js` but iframe only renders when user qualifies
-2. **No Database**: Currently static, MongoDB ready for future features
-3. **No Backend Logic**: Can add API routes for form submission, analytics, etc.
-4. **SEO**: Metadata set in `layout.js`
+**Maintained brutalism:**
+- Zero border radius
+- Sharp 1px borders
+- Bold typography contrast
+- Monospace data presentation
+- Institutional aesthetic
 
 ## 🚀 Deployment
 
@@ -192,8 +213,30 @@ yarn start
 ```
 
 Environment variables needed:
-- `MONGO_URL` (if using database)
+- `MONGO_URL` (if using database for analytics)
 - `NEXT_PUBLIC_BASE_URL` (for API routes)
+
+## 📊 Conversion Optimization
+
+**CTA Placement Strategy:**
+
+1. **Hero (0s)**: Catch immediate interest
+2. **Mid-scroll (~30s)**: After credibility established
+3. **End (~90s)**: After full content review
+4. **Direct access**: No friction at any point
+
+**Copy Strategy:**
+
+- Hero: "Schedule Consultation" (neutral, professional)
+- Mid: "See How We Transform Applications" (value-driven)
+- End: "Ready to Build Your Competitive Edge?" (action-oriented)
+
+## 📝 Notes
+
+1. **Calendly Script**: Loaded via `layout.js`, widget lazy-loads on scroll
+2. **No Qualification Gating**: Removed to maximize conversions
+3. **Scroll Animations**: Native Intersection Observer (no dependencies)
+4. **SEO**: Metadata set in `layout.js`
 
 ## 📄 License
 
@@ -201,4 +244,4 @@ Proprietary - EdGlide Consultancy
 
 ---
 
-**Built with precision. Designed to filter, not persuade.**
+**Built for conversion. Designed with precision. Animated with purpose.**

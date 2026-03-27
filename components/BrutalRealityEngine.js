@@ -1,6 +1,32 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
+
 const BrutalRealityEngine = () => {
+  const sectionRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current)
+      }
+    }
+  }, [])
+
   const realities = [
     {
       title: "Test Scores Are Entry Fees, Not Qualifications",
@@ -29,9 +55,14 @@ const BrutalRealityEngine = () => {
   ]
 
   return (
-    <section className="w-full bg-[#0a0a0a] py-24 px-6 border-t border-white border-opacity-20">
+    <section 
+      ref={sectionRef}
+      className="w-full bg-[#0a0a0a] py-24 px-6 border-t border-white border-opacity-20"
+    >
       <div className="max-w-7xl mx-auto">
-        <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#f5f5f5] mb-16 text-left">
+        <h2 className={`font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#f5f5f5] mb-16 text-left transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}>
           Brutal Reality Engine
         </h2>
 
@@ -44,7 +75,10 @@ const BrutalRealityEngine = () => {
                 p-8 md:p-12 border border-white border-opacity-20
                 ${idx === 0 ? 'md:col-span-2' : ''}
                 ${idx === 3 ? 'md:col-span-2 bg-[#1a1a1a]' : 'bg-[#0a0a0a]'}
+                transition-all duration-700
+                ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}
               `}
+              style={{ transitionDelay: `${(idx + 1) * 150}ms` }}
             >
               <div className="font-mono text-xs text-[#f5f5f5] opacity-50 mb-4 tracking-widest">
                 DATA POINT {String(idx + 1).padStart(2, '0')}

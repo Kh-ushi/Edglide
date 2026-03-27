@@ -1,31 +1,28 @@
 'use client'
 
-import { useState } from 'react'
 import HeroSection from '@/components/HeroSection'
 import BrutalRealityEngine from '@/components/BrutalRealityEngine'
 import ArchiveOfEvidence from '@/components/ArchiveOfEvidence'
 import BoundariesOfEngagement from '@/components/BoundariesOfEngagement'
-import IntentRouter from '@/components/IntentRouter'
+import CalendlySection from '@/components/CalendlySection'
+import CTASection from '@/components/CTASection'
 
 export default function App() {
-  const [showForm, setShowForm] = useState(false)
-
-  const scrollToForm = () => {
-    setShowForm(true)
-    setTimeout(() => {
-      document.getElementById('intent-router')?.scrollIntoView({ 
-        behavior: 'smooth' 
-      })
-    }, 100)
+  const scrollToCalendly = () => {
+    document.getElementById('book-consultation')?.scrollIntoView({ 
+      behavior: 'smooth' 
+    })
   }
 
   return (
     <main className="min-h-screen bg-[#0a0a0a]">
-      <HeroSection onCTAClick={scrollToForm} />
+      <HeroSection onCTAClick={scrollToCalendly} />
       <BrutalRealityEngine />
+      <CTASection onCTAClick={scrollToCalendly} position="mid" />
       <ArchiveOfEvidence />
       <BoundariesOfEngagement />
-      {showForm && <IntentRouter />}
+      <CTASection onCTAClick={scrollToCalendly} position="end" />
+      <CalendlySection />
     </main>
   )
 }

@@ -1,6 +1,32 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
+
 const ArchiveOfEvidence = () => {
+  const sectionRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current)
+      }
+    }
+  }, [])
+
   const cases = [
     {
       id: "CASE-2024-047",
@@ -37,13 +63,20 @@ const ArchiveOfEvidence = () => {
   ]
 
   return (
-    <section className="w-full bg-[#1a1a1a] py-24 px-6 border-t border-white border-opacity-20">
+    <section 
+      ref={sectionRef}
+      className="w-full bg-[#1a1a1a] py-24 px-6 border-t border-white border-opacity-20"
+    >
       <div className="max-w-7xl mx-auto">
-        <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#f5f5f5] mb-4 text-left">
+        <h2 className={`font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#f5f5f5] mb-4 text-left transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}>
           Archive of Evidence
         </h2>
         
-        <p className="font-mono text-sm text-[#f5f5f5] opacity-60 mb-16 text-left">
+        <p className={`font-mono text-sm text-[#f5f5f5] opacity-60 mb-16 text-left transition-all duration-700 delay-150 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}>
           Anonymized case reports from the 2023-2024 admissions cycle.
         </p>
 
@@ -52,7 +85,10 @@ const ArchiveOfEvidence = () => {
           {cases.map((case_item, idx) => (
             <div 
               key={idx}
-              className="border border-white border-opacity-20 bg-[#0a0a0a] p-8 md:p-12"
+              className={`border border-white border-opacity-20 bg-[#0a0a0a] p-8 md:p-12 transition-all duration-700 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: `${(idx + 2) * 100}ms` }}
             >
               {/* Case Header */}
               <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 pb-6 border-b border-white border-opacity-10">

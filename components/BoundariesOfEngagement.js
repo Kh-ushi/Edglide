@@ -1,21 +1,50 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
+
 const BoundariesOfEngagement = () => {
+  const sectionRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current)
+      }
+    }
+  }, [])
+
   return (
-    <section className="w-full bg-[#0a0a0a] py-32 px-6 border-t border-white border-opacity-20">
-      <div className="max-w-4xl">
-        <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#f5f5f5] mb-16 text-left">
+    <section 
+      ref={sectionRef}
+      className="w-full bg-[#0a0a0a] py-32 px-6 border-t border-white border-opacity-20"
+    >
+      <div className="max-w-4xl mx-auto">
+        <h2 className={`font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#f5f5f5] mb-16 text-left transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}>
           Boundaries of Engagement
         </h2>
 
-        <div className="space-y-12 text-left">
+        <div className={`space-y-12 text-left transition-all duration-700 delay-150 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}>
           <div>
             <p className="font-mono text-base md:text-lg text-[#f5f5f5] leading-relaxed mb-8">
-              We do not accept all candidates. This is not a volume business.
-            </p>
-            
-            <p className="font-mono text-base md:text-lg text-[#f5f5f5] leading-relaxed mb-8">
-              Our process requires significant intellectual and temporal investment. We work only with candidates who demonstrate:
+              We work with candidates who demonstrate quantifiable professional achievement and genuine commitment to the application process.
             </p>
           </div>
 
@@ -40,12 +69,6 @@ const BoundariesOfEngagement = () => {
             </p>
             <p className="font-mono text-sm text-[#f5f5f5] opacity-60">
               Minimum engagement. Comprehensive support through entire application cycle.
-            </p>
-          </div>
-
-          <div className="pt-8">
-            <p className="font-mono text-sm text-[#f5f5f5] opacity-70 leading-relaxed">
-              If this pricing signals inaccessibility, this program is not aligned with your current stage. We recommend building professional capital before pursuing elite MBA programs.
             </p>
           </div>
         </div>
